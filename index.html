@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherLive - Real-time Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Background particles -->
+        <div id="particles-container"></div>
+        
+        <!-- Main container -->
+        <div class="container">
+            <!-- Header -->
+            <header class="app-header">
+                <h1 class="app-title">
+                    <span class="weather-icon-header">🌤️</span>
+                    WeatherLive
+                </h1>
+                <div class="header-controls">
+                    <button id="locationBtn" class="btn btn--outline location-btn">
+                        <span class="location-icon">📍</span>
+                        Current Location
+                    </button>
+                    <button id="unitToggle" class="btn btn--secondary unit-toggle">
+                        °C
+                    </button>
+                </div>
+            </header>
+
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-container">
+                    <div class="search-input-wrapper">
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search for any city worldwide...">
+                        <button id="searchBtn" class="search-btn">
+                            <span class="search-icon">🔍</span>
+                        </button>
+                    </div>
+                    <div id="searchSuggestions" class="search-suggestions hidden"></div>
+                </div>
+                
+                <!-- Recent searches and popular cities -->
+                <div class="quick-access">
+                    <div id="recentSearches" class="recent-searches hidden">
+                        <h3>Recent Searches</h3>
+                        <div class="recent-cities"></div>
+                    </div>
+                    
+                    <div id="popularCities" class="popular-cities">
+                        <h3>Popular Cities</h3>
+                        <div class="popular-cities-list">
+                            <span class="city-chip" data-city="New York" data-country="US">New York</span>
+                            <span class="city-chip" data-city="London" data-country="GB">London</span>
+                            <span class="city-chip" data-city="Paris" data-country="FR">Paris</span>
+                            <span class="city-chip" data-city="Tokyo" data-country="JP">Tokyo</span>
+                            <span class="city-chip" data-city="Sydney" data-country="AU">Sydney</span>
+                            <span class="city-chip" data-city="Mumbai" data-country="IN">Mumbai</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="loading-state hidden">
+                <div class="loading-spinner"></div>
+                <p>Fetching real-time weather data...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="errorState" class="error-state hidden">
+                <div class="error-icon">⚠️</div>
+                <h3 id="errorTitle">Oops! Something went wrong</h3>
+                <p id="errorMessage">Unable to fetch weather data. Please try again.</p>
+                <button id="retryBtn" class="btn btn--primary">Try Again</button>
+            </div>
+
+            <!-- Weather Content -->
+            <div id="weatherContent" class="weather-content hidden">
+                <!-- Current Weather Card -->
+                <section class="current-weather-card card">
+                    <div class="current-weather-header">
+                        <div class="location-info">
+                            <h2 id="currentCity">Select a city</h2>
+                            <p id="currentCountry"></p>
+                            <p id="currentDate"></p>
+                            <p id="currentTime" class="current-time"></p>
+                        </div>
+                        <div class="weather-icon-large" id="currentWeatherIcon">
+                            🌤️
+                        </div>
+                    </div>
+                    
+                    <div class="current-weather-main">
+                        <div class="temperature-display">
+                            <span id="currentTemp" class="main-temperature">--</span>
+                            <span class="temp-unit">°C</span>
+                        </div>
+                        <div class="weather-description">
+                            <p id="currentDescription">--</p>
+                            <p id="feelsLike">Feels like <span>--</span></p>
+                        </div>
+                    </div>
+
+                    <div class="weather-details">
+                        <div class="weather-detail-item">
+                            <span class="detail-icon">💧</span>
+                            <div class="detail-info">
+                                <span class="detail-label">Humidity</span>
+                                <span id="humidity" class="detail-value">--%</span>
+                            </div>
+                        </div>
+                        <div class="weather-detail-item">
+                            <span class="detail-icon">💨</span>
+                            <div class="detail-info">
+                                <span class="detail-label">Wind Speed</span>
+                                <span id="windSpeed" class="detail-value">-- km/h</span>
+                            </div>
+                        </div>
+                        <div class="weather-detail-item">
+                            <span class="detail-icon">🧭</span>
+                            <div class="detail-info">
+                                <span class="detail-label">Wind Direction</span>
+                                <span id="windDirection" class="detail-value">--</span>
+                            </div>
+                        </div>
+                        <div class="weather-detail-item">
+                            <span class="detail-icon">📊</span>
+                            <div class="detail-info">
+                                <span class="detail-label">Pressure</span>
+                                <span id="pressure" class="detail-value">-- hPa</span>
+                            </div>
+                        </div>
+                        <div class="weather-detail-item">
+                            <span class="detail-icon">🌅</span>
+                            <div class="detail-info">
+                                <span class="detail-label">Sunrise</span>
+                                <span id="sunrise" class="detail-value">--:--</span>
+                            </div>
+                        </div>
+                        <div class="weather-detail-item">
+                            <span class="detail-icon">🌇</span>
+                            <div class="detail-info">
+                                <span class="detail-label">Sunset</span>
+                                <span id="sunset" class="detail-value">--:--</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7-Day Forecast -->
+                <section class="forecast-section">
+                    <h3 class="forecast-title">7-Day Forecast</h3>
+                    <div class="forecast-container" id="forecastContainer">
+                        <!-- Forecast cards will be populated by JavaScript -->
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Refresh Button -->
+        <button id="refreshBtn" class="refresh-btn">
+            <span class="refresh-icon">🔄</span>
+        </button>
+
+        <!-- Offline indicator -->
+        <div id="offlineIndicator" class="offline-indicator hidden">
+            <span class="offline-icon">📡</span>
+            <span>You're offline</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
